@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urgent Message for the Class</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Urbanist:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Urbanist', sans-serif;
+            background: radial-gradient(circle at center, #111827, #030712);
+            overflow: hidden;
+        }
+        
+        .heading-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Smooth glassmorphism */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Custom smooth transition */
+        .fade-in-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="h-screen w-screen flex items-center justify-center text-white p-4">
+
+    <div class="absolute w-[300px] h-[300px] bg-emerald-500/10 rounded-full blur-[120px] top-1/4 left-1/4 pointer-events-none"></div>
+    <div class="absolute w-[300px] h-[300px] bg-teal-500/10 rounded-full blur-[120px] bottom-1/4 right-1/4 pointer-events-none"></div>
+
+    <div class="glass-card max-w-md w-full rounded-3xl p-8 text-center relative z-10 fade-in-up">
+        
+        <span class="inline-block bg-white/5 border border-white/10 text-emerald-400 text-xs font-semibold px-4 py-1.5 rounded-full uppercase tracking-wider mb-8 heading-font">
+            Important Announcement
+        </span>
+
+        <div id="poetry-box" class="space-y-6 min-h-[120px] flex flex-col justify-center items-center">
+            <p id="line-1" class="text-2xl md:text-3xl font-bold tracking-tight text-white opacity-0 transition-all duration-700 ease-out transform translate-y-4">
+                Phool he gulaab ka...
+            </p>
+            <p id="line-2" class="text-2xl md:text-3xl font-bold tracking-tight text-emerald-400 opacity-0 transition-all duration-700 ease-out transform translate-y-4">
+                Nasha he sharab ka...
+            </p>
+        </div>
+
+        <div class="mt-12">
+            <button id="action-btn" onclick="revealPlotTwist()" class="group relative w-full inline-flex items-center justify-center px-8 py-4 font-bold rounded-xl overflow-hidden transition-all duration-300 bg-white text-black hover:bg-emerald-400 hover:text-black shadow-lg shadow-white/5 hover:shadow-emerald-500/20 active:scale-[0.98]">
+                <span id="btn-text" class="relative z-10 heading-font tracking-wide transition-all duration-300">Wah Wah Kero</span>
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        let step = 0;
+
+        // Sequence timing for premium feel
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const l1 = document.getElementById('line-1');
+                l1.classList.remove('opacity-0', 'translate-y-4');
+            }, 600);
+        });
+
+        function revealPlotTwist() {
+            const l2 = document.getElementById('line-2');
+            const btnText = document.getElementById('btn-text');
+            const btn = document.getElementById('action-btn');
+            const pBox = document.getElementById('poetry-box');
+
+            if (step === 0) {
+                // Step 1: Reveal second romantic line
+                l2.classList.remove('opacity-0', 'translate-y-4');
+                btnText.innerText = "Aage Suno...";
+                step = 1;
+            } else if (step === 1) {
+                // Step 2: The ultimate punchline drop with dynamic animations
+                pBox.style.opacity = 0;
+                
+                setTimeout(() => {
+                    pBox.innerHTML = `
+                        <div class="fade-in-up text-center space-y-4">
+                            <h2 class="text-4xl font-extrabold text-white heading-font tracking-tight">
+                                1000 RS <span class="text-emerald-400">bhejdo</span>
+                            </h2>
+                            <p class="text-xl text-gray-400 font-medium">
+                                bhala hoga aapka 🙌
+                            </p>
+                        </div>
+                    `;
+                    pBox.style.opacity = 1;
+                    
+                    // Transform button to look like a final utility choice
+                    btnText.innerHTML = "Easypaisa / JazzCash Kero";
+                    btn.classList.remove('bg-white', 'text-black');
+                    btn.classList.add('bg-emerald-500', 'text-black', 'hover:bg-emerald-400');
+                    
+                    // Add a tiny shake effect to the card for comic impact
+                    btn.closest('.glass-card').classList.add('animate-bounce');
+                    setTimeout(() => {
+                        btn.closest('.glass-card').classList.remove('animate-bounce');
+                    }, 400);
+
+                    step = 2;
+                }, 300);
+            } else {
+                // Fun alert if they click again
+                alert("Account Number Class CR se le lein. Shukriya!");
+            }
+        }
+    </script>
+</body>
+</html>
